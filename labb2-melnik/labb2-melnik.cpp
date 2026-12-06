@@ -152,7 +152,7 @@ int main()
 		{
 			if (choice == 1)
 			{
-				cout << "Input from file:" << endl;
+				cout << "Input from keyboard:" << endl;
 				while (true) {
 					std::cout << "Enter n(7<=n<100): ";
 					std::cin >> n1;
