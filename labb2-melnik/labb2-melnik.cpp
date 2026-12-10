@@ -106,13 +106,11 @@ void displayHelp()
 
 //-----------------------------------------------------------------------------------choice validation
 
-bool choiceValidate(int* choice)
+bool choiceValidate(string choice)
 {
-	std::string choiceInput;
-	std::cout << "Enter your choice: ";
-	std::cin >> choiceInput;
-
-	if (!isValidInteger(choiceInput)) {
+	
+	int x;
+	if (!isValidInteger(choice)) {
 		std::cout << "---------------------------" << endl;
 		std::cout << "Invalid choice. Please enter a number between 1 and 5." << endl;
 		std::cout << "---------------------------" << endl;
@@ -121,7 +119,7 @@ bool choiceValidate(int* choice)
 
 	try
 	{
-		*choice = std::stoi(choiceInput);
+		x = std::stoi(choice);
 	}
 	catch (const std::exception& error)
 	{
@@ -129,7 +127,7 @@ bool choiceValidate(int* choice)
 		return false;
 	}
 	
-	if (*choice < 1 || *choice > 5)
+	if (x < 1 || x > 5)
 	{
 		std::cout << "---------------------------" << endl;
 		std::cout << "Invalid choice." << endl;
@@ -313,7 +311,7 @@ bool fileInput(double* n, double* a, double* b, double* step)
 
 //-----------------------------------------------------------------------------------algorithm
 
-void calculate(int n, double a, double b, double step)
+double calculate(int n, double a, double b, double step, bool test)
 {
 	// Algorithm
 	bool skip1 = false;
@@ -383,6 +381,9 @@ void calculate(int n, double a, double b, double step)
 			}
 		}
 
+		if (test)
+			return Ts;
+
 		if (step == 0)
 		{
 			std::cout << endl;
@@ -390,6 +391,7 @@ void calculate(int n, double a, double b, double step)
 		}
 
 	}
+	return 0;
 }
 
 double n, a, b, step;
@@ -402,9 +404,18 @@ int main()
 	displayMenu();
 	while (true)
 	{
-		if (!choiceValidate(&choice)) {
+		std::string choiceInput;
+		std::cout << "Enter your choice: ";
+		std::cin >> choiceInput;
+		if (!choiceValidate(choiceInput))
+		{
 			continue;
 		}
+		else
+		{
+			choice = std::stoi(choiceInput);
+		}
+
 
 		if (choice == 5)
 		{
@@ -437,7 +448,7 @@ int main()
 				continue;
 			}
 
-			calculate(n, a, b, step);
+			calculate(n, a, b, step, false);
 
 			std::cout << "Stop" << endl;
 
