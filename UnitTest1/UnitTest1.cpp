@@ -43,6 +43,14 @@ namespace UnitTests
             Assert::AreEqual(expected, actual);
         }
 
+        TEST_METHOD(number_invalid_1)
+        {
+            int expected = 0;
+            int actual = isValidNumber("1,5");
+
+            Assert::AreEqual(expected, actual);
+        }
+
         TEST_METHOD(valid_borders)
         {
             bool expected = true;
@@ -104,7 +112,7 @@ namespace UnitTests
             double expected = -2.82897;
             double actual = calculate(7, 1, 1, 0, true);
 
-            Assert::AreEqual(expected, actual);
+            Assert::AreEqual(expected, actual, 0.00001);
         }
     };
 }
