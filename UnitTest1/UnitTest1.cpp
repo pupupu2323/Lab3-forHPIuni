@@ -7,7 +7,134 @@ using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
 namespace UnitTests
 {
-    TEST_CLASS(Input_Tests)
+
+
+    TEST_CLASS(Variable_tests)
+    {
+    public:
+
+        //new
+        TEST_METHOD(n_valid)
+        {
+            bool expected = true;
+            bool actual = check_n("7");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(n_valid2)
+        {
+            bool expected = true;
+            bool actual = check_n("99");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(n_less_than_minimum)
+        {
+            bool expected = false;
+            bool actual = check_n("6");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(n_greater_than_maximum)
+        {
+            bool expected = false;
+            bool actual = check_n("100");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(n_not_an_integer)
+        {
+            bool expected = false;
+            bool actual = check_n("abc");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(variable_valid_integer)
+        {
+            bool expected = true;
+            bool actual = check_a_or_b("5");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(variable_valid_real)
+        {
+            bool expected = true;
+            bool actual = check_a_or_b("5.75");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(variable_valid_negative)
+        {
+            bool expected = true;
+            bool actual = check_a_or_b("-5.5");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(variable_not_a_number)
+        {
+            bool expected = false;
+            bool actual = check_a_or_b("abc");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+
+        //new
+        TEST_METHOD(step_valid_positive)
+        {
+            bool expected = true;
+            bool actual = check_step("0.5");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(step_valid_zero)
+        {
+            bool expected = true;
+            bool actual = check_step("0");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(step_negative)
+        {
+            bool expected = false;
+            bool actual = check_step("-1");
+
+            Assert::AreEqual(expected, actual);
+        }
+
+        //new
+        TEST_METHOD(step_not_a_number)
+        {
+            bool expected = false;
+            bool actual = check_step("abc");
+
+            Assert::AreEqual(expected, actual);
+        }
+    };
+
+
+
+    TEST_CLASS(Funktion_tests)
     {
     public:
 
@@ -52,7 +179,7 @@ namespace UnitTests
             Assert::AreEqual(expected, actual);
         }
 
-        TEST_METHOD(number_invalid_1)
+        TEST_METHOD(number_invalid_1_not_dot)
         {
             int expected = 0;
             int actual = isValidNumber("1,5");
@@ -142,8 +269,13 @@ namespace UnitTests
 
             Assert::AreEqual(expected, actual);
         }
+    };
+    
+    TEST_CLASS(Calculation_tests)
+    {
+    public:
 
-        TEST_METHOD(correct_calculation_first_branch)
+        TEST_METHOD(correct_calculation)
         {
             double expected = -2.82897;
             double actual = calculate(7, 1, 1, 0, true);
@@ -168,8 +300,10 @@ namespace UnitTests
 
             Assert::AreEqual(expected, actual, 0.00001);
         }
+
+
     };
-    
+
     //new
     TEST_CLASS(Exception_Tests)
     {

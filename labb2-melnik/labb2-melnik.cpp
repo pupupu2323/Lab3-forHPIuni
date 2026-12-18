@@ -11,6 +11,8 @@ using namespace std;
 
 //-----------------------------------------------------------------------------------Utility functions
 
+
+
 int isValidNumber(const std::string& num) {
 	if (num.find(',') != std::string::npos) {
 		return 0;
@@ -392,6 +394,76 @@ double calculate(int n, double a, double b, double step, bool test)
 
 	}
 	return 0;
+}
+
+//-----------------------------------------------------------------------------------testing
+
+bool check_n(string n1)
+{
+	if (!isValidInteger(n1))
+		return false;
+
+	try
+	{
+		int n = stoi(n1);
+
+		if (n < 7) {
+			cout << "parameter n must be at least 7." << endl;
+			return false;
+		}
+
+		if (n >= 100) {
+			cout << "parameter n must be less than 100." << endl;
+			return false;
+		}
+
+		return true;
+	}
+	catch (const exception& error)
+	{
+		cout << "Error: " << error.what() << endl;
+		return false;
+	}
+}
+
+bool check_a_or_b(string a1)
+{
+	if (!isValidNumber(a1))
+		return false;
+
+	try
+	{
+		double a = stod(a1);
+		return true;
+	}
+	catch (const exception& error)
+	{
+		cout << "Error: " << error.what() << endl;
+		return false;
+	}
+}
+
+bool check_step(string step1)
+{
+	if (!isValidNumber(step1))
+		return false;
+
+	try
+	{
+		double step = stod(step1);
+
+		if (step < 0) {
+			cout << "Error: step cannot be negative." << endl;
+			return false;
+		}
+
+		return true;
+	}
+	catch (const exception& error)
+	{
+		cout << "Error: " << error.what() << endl;
+		return false;
+	}
 }
 
 double n, a, b, step;
